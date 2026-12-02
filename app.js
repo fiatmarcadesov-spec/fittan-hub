@@ -211,6 +211,7 @@
       return (b.date || "").localeCompare(a.date || "");
     });
     container.innerHTML = sorted.map(function (p) {
+      var imgHtml = p.image ? '<img class="xp-post-img" src="' + esc(p.image) + '" alt="Post image" />' : '';
       return (
         '<div class="xp-post">' +
           '<div class="xp-post-head">' +
@@ -224,6 +225,7 @@
             '</div>' +
           '</div>' +
           '<div class="xp-post-body">' + esc(p.body) + '</div>' +
+          imgHtml +
         '</div>'
       );
     }).join("");
@@ -231,12 +233,19 @@
 
   function renderProjectCard(p) {
     var links = "";
-    if (p.url) links += '<a class="xp-btn primary" href="' + esc(p.url) + '" target="_blank" rel="noopener">Download</a>';
+    if (p.fileData) {
+      links += '<a class="xp-btn olive" href="' + esc(p.fileData) + '" download="' + esc(p.fileName || (p.name + ".zip")) + '">Download (' + esc(p.fileName || "File") + ')</a>';
+    } else if (p.dlUrl) {
+      links += '<a class="xp-btn olive" href="' + esc(p.dlUrl) + '" download>Direct Download</a>';
+    }
+    if (p.url) links += '<a class="xp-btn primary" href="' + esc(p.url) + '" target="_blank" rel="noopener">Nexus / Page</a>';
     if (p.repo) links += '<a class="xp-btn" href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source</a>';
     var pillCls = p.cat === "FORK" ? "fork" : (p.cat === "MSC" ? "msc" : "");
+    var imgHtml = p.image ? '<img class="xp-card-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" />' : '';
     return (
       '<div class="xp-card ' + (p.cat === "FORK" ? "fork-card" : "") + '">' +
         '<div>' +
+          imgHtml +
           '<div class="xp-card-top">' +
             '<span class="xp-card-name">' + esc(p.name) + '</span>' +
             '<span class="cat-pill ' + pillCls + '">' + esc(p.cat) + '</span>' +
@@ -333,16 +342,23 @@
 
   async function savePost(post) {
     if (isFirebaseConfigured) {
-      if (post.id) {
-        await db.collection("posts").doc(post.id).set({
-          title: post.title, type: post.type, date: post.date, body: post.body
-        });
-      } else {
-        await db.collection("posts").add({
-          title: post.title, type: post.type, date: post.date, body: post.body
-        });
+      try {
+        var payload = {
+          title: post.title,
+          type: post.type,
+          date: post.date,
+          body: post.body,
+          image: post.image || ""
+        };
+        if (post.id) {
+          await db.collection("posts").doc(post.id).set(payload);
+        } else {
+          await db.collection("posts").add(payload);
+        }
+        await loadFirebaseContent();
+      } catch (err) {
+        alert("Save post failed: " + (err.message || err));
       }
-      await loadFirebaseContent();
     } else {
       if (!post.id) {
         post.id = "post_" + Date.now();
@@ -375,16 +391,28 @@
 
   async function saveProject(proj) {
     if (isFirebaseConfigured) {
-      var payload = {
-        name: proj.name, cat: proj.cat, author: proj.author,
-        desc: proj.desc, url: proj.url, repo: proj.repo
-      };
-      if (proj.id) {
-        await db.collection("projects").doc(proj.id).set(payload);
-      } else {
-        await db.collection("projects").add(payload);
+      try {
+        var payload = {
+          name: proj.name,
+          cat: proj.cat,
+          author: proj.author,
+          desc: proj.desc,
+          url: proj.url || "",
+          repo: proj.repo || "",
+          image: proj.image || "",
+          dlUrl: proj.dlUrl || "",
+          fileData: proj.fileData || "",
+          fileName: proj.fileName || ""
+        };
+        if (proj.id) {
+          await db.collection("projects").doc(proj.id).set(payload);
+        } else {
+          await db.collection("projects").add(payload);
+        }
+        await loadFirebaseContent();
+      } catch (err) {
+        alert("Save mod failed: " + (err.message || err));
       }
-      await loadFirebaseContent();
     } else {
       if (!proj.id) {
         proj.id = "proj_" + Date.now();
@@ -523,6 +551,127 @@
     }
   });
 
+  // --- File & Image Helpers ---
+  function compressImageFile(file, maxW, quality) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Failed to read image")); };
+      reader.onload = function (ev) {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("Invalid image file")); };
+        img.onload = function () {
+          var w = img.width;
+          var h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function readBinaryFileLimited(file, maxBytes) {
+    return new Promise(function (resolve, reject) {
+      if (file.size > maxBytes) {
+        reject(new Error("File too large (" + Math.round(file.size / 1024) + " KB). Max 700 KB for direct DB storage — for bigger files, put the .zip in GitHub 'downloads/' folder and paste 'downloads/" + file.name + "' into Direct Download URL."));
+        return;
+      }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Failed to read file")); };
+      reader.onload = function (ev) { resolve(ev.target.result); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  var _draftPostImg = "";
+  var _draftProjImg = "";
+  var _draftProjFileData = "";
+  var _draftProjFileName = "";
+
+  function setImgPreview(previewId, clearBtnId, src) {
+    var img = document.getElementById(previewId);
+    var btn = document.getElementById(clearBtnId);
+    if (src) {
+      img.src = src;
+      img.style.display = "block";
+      btn.style.display = "inline-block";
+    } else {
+      img.removeAttribute("src");
+      img.style.display = "none";
+      btn.style.display = "none";
+    }
+  }
+
+  document.getElementById("post-img-url").addEventListener("input", function (e) {
+    _draftPostImg = e.target.value.trim();
+    setImgPreview("post-img-preview", "btn-clear-post-img", _draftPostImg);
+  });
+  document.getElementById("post-img-file").addEventListener("change", async function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      _draftPostImg = await compressImageFile(f, 900, 0.80);
+      document.getElementById("post-img-url").value = "";
+      setImgPreview("post-img-preview", "btn-clear-post-img", _draftPostImg);
+    } catch (err) { alert(err.message); }
+  });
+  document.getElementById("btn-clear-post-img").addEventListener("click", function () {
+    _draftPostImg = "";
+    document.getElementById("post-img-url").value = "";
+    document.getElementById("post-img-file").value = "";
+    setImgPreview("post-img-preview", "btn-clear-post-img", "");
+  });
+
+  document.getElementById("proj-img-url").addEventListener("input", function (e) {
+    _draftProjImg = e.target.value.trim();
+    setImgPreview("proj-img-preview", "btn-clear-proj-img", _draftProjImg);
+  });
+  document.getElementById("proj-img-file").addEventListener("change", async function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      _draftProjImg = await compressImageFile(f, 720, 0.80);
+      document.getElementById("proj-img-url").value = "";
+      setImgPreview("proj-img-preview", "btn-clear-proj-img", _draftProjImg);
+    } catch (err) { alert(err.message); }
+  });
+  document.getElementById("btn-clear-proj-img").addEventListener("click", function () {
+    _draftProjImg = "";
+    document.getElementById("proj-img-url").value = "";
+    document.getElementById("proj-img-file").value = "";
+    setImgPreview("proj-img-preview", "btn-clear-proj-img", "");
+  });
+
+  document.getElementById("proj-dl-file").addEventListener("change", async function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      _draftProjFileData = await readBinaryFileLimited(f, 700 * 1024);
+      _draftProjFileName = f.name;
+      document.getElementById("proj-dl-status").textContent = "Attached: " + f.name + " (" + Math.round(f.size / 1024) + " KB)";
+      document.getElementById("btn-clear-proj-dl").style.display = "inline-block";
+    } catch (err) {
+      e.target.value = "";
+      alert(err.message);
+    }
+  });
+  document.getElementById("btn-clear-proj-dl").addEventListener("click", function () {
+    _draftProjFileData = "";
+    _draftProjFileName = "";
+    document.getElementById("proj-dl-file").value = "";
+    document.getElementById("proj-dl-status").textContent = "";
+    document.getElementById("btn-clear-proj-dl").style.display = "none";
+  });
+
   // --- Post Modal ---
   function openNewPost() {
     document.getElementById("post-modal-title").textContent = "New Post";
@@ -531,6 +680,10 @@
     document.getElementById("post-type-in").value = "UPDATES";
     document.getElementById("post-date-in").value = new Date().toISOString().slice(0, 10);
     document.getElementById("post-body-in").value = "";
+    _draftPostImg = "";
+    document.getElementById("post-img-url").value = "";
+    document.getElementById("post-img-file").value = "";
+    setImgPreview("post-img-preview", "btn-clear-post-img", "");
     openModal("modal-post");
   }
   document.getElementById("btn-new-post").addEventListener("click", openNewPost);
@@ -546,6 +699,10 @@
     document.getElementById("post-type-in").value = p.type;
     document.getElementById("post-date-in").value = p.date;
     document.getElementById("post-body-in").value = p.body;
+    _draftPostImg = p.image || "";
+    document.getElementById("post-img-url").value = _draftPostImg.indexOf("data:") === 0 ? "" : _draftPostImg;
+    document.getElementById("post-img-file").value = "";
+    setImgPreview("post-img-preview", "btn-clear-post-img", _draftPostImg);
     openModal("modal-post");
   };
   window.__delPost = deletePost;
@@ -557,7 +714,8 @@
       title: document.getElementById("post-title-in").value.trim(),
       type: document.getElementById("post-type-in").value,
       date: document.getElementById("post-date-in").value.trim(),
-      body: document.getElementById("post-body-in").value
+      body: document.getElementById("post-body-in").value,
+      image: _draftPostImg
     });
     closeModal("modal-post");
   });
@@ -572,6 +730,16 @@
     document.getElementById("proj-desc-in").value = "";
     document.getElementById("proj-url-in").value = "";
     document.getElementById("proj-repo-in").value = "";
+    _draftProjImg = "";
+    document.getElementById("proj-img-url").value = "";
+    document.getElementById("proj-img-file").value = "";
+    setImgPreview("proj-img-preview", "btn-clear-proj-img", "");
+    _draftProjFileData = "";
+    _draftProjFileName = "";
+    document.getElementById("proj-dl-url").value = "";
+    document.getElementById("proj-dl-file").value = "";
+    document.getElementById("proj-dl-status").textContent = "";
+    document.getElementById("btn-clear-proj-dl").style.display = "none";
     openModal("modal-project");
   }
   document.getElementById("btn-new-project").addEventListener("click", function () { openNewProject("MWC"); });
@@ -590,6 +758,21 @@
     document.getElementById("proj-desc-in").value = p.desc;
     document.getElementById("proj-url-in").value = p.url || "";
     document.getElementById("proj-repo-in").value = p.repo || "";
+    _draftProjImg = p.image || "";
+    document.getElementById("proj-img-url").value = _draftProjImg.indexOf("data:") === 0 ? "" : _draftProjImg;
+    document.getElementById("proj-img-file").value = "";
+    setImgPreview("proj-img-preview", "btn-clear-proj-img", _draftProjImg);
+    _draftProjFileData = p.fileData || "";
+    _draftProjFileName = p.fileName || "";
+    document.getElementById("proj-dl-url").value = p.dlUrl || "";
+    document.getElementById("proj-dl-file").value = "";
+    if (_draftProjFileData) {
+      document.getElementById("proj-dl-status").textContent = "Attached: " + (_draftProjFileName || "file");
+      document.getElementById("btn-clear-proj-dl").style.display = "inline-block";
+    } else {
+      document.getElementById("proj-dl-status").textContent = "";
+      document.getElementById("btn-clear-proj-dl").style.display = "none";
+    }
     openModal("modal-project");
   };
   window.__delProj = deleteProject;
@@ -603,7 +786,11 @@
       author: document.getElementById("proj-author-in").value.trim(),
       desc: document.getElementById("proj-desc-in").value.trim(),
       url: document.getElementById("proj-url-in").value.trim(),
-      repo: document.getElementById("proj-repo-in").value.trim()
+      repo: document.getElementById("proj-repo-in").value.trim(),
+      image: _draftProjImg,
+      dlUrl: document.getElementById("proj-dl-url").value.trim(),
+      fileData: _draftProjFileData,
+      fileName: _draftProjFileName
     });
     closeModal("modal-project");
   });

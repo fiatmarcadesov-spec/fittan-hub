@@ -287,6 +287,16 @@ Welcome to fittan99's modding hub. Here you can find my original mods for My Win
             <label for="post-body-in">Content</label>
             <textarea id="post-body-in" rows="6" required placeholder="- Added new feature..."></textarea>
           </div>
+          <div class="field-group">
+            <label for="post-img-url">Photo URL (optional)</label>
+            <input type="text" id="post-img-url" placeholder="https://... or leave empty" />
+          </div>
+          <div class="field-group">
+            <label for="post-img-file">Or Upload Photo from PC (auto-compressed)</label>
+            <input type="file" id="post-img-file" accept="image/*" />
+            <img id="post-img-preview" class="img-preview" alt="Post preview" />
+            <button type="button" class="xp-btn" id="btn-clear-post-img" style="margin-top:4px; display:none;">Remove Photo</button>
+          </div>
           <div class="btn-row">
             <button type="submit" class="xp-btn primary">Save Post</button>
             <button type="button" class="xp-btn" data-close="modal-post">Cancel</button>
@@ -328,12 +338,33 @@ Welcome to fittan99's modding hub. Here you can find my original mods for My Win
             <textarea id="proj-desc-in" rows="3" required></textarea>
           </div>
           <div class="field-group">
-            <label for="proj-url-in">Download / Nexus URL (optional)</label>
+            <label for="proj-url-in">External Page / Nexus URL (optional)</label>
             <input type="url" id="proj-url-in" placeholder="https://www.nexusmods.com/..." />
           </div>
           <div class="field-group">
             <label for="proj-repo-in">GitHub / Source URL (optional)</label>
             <input type="url" id="proj-repo-in" placeholder="https://github.com/..." />
+          </div>
+          <div class="field-group">
+            <label for="proj-img-url">Mod Photo URL (optional)</label>
+            <input type="text" id="proj-img-url" placeholder="https://... or leave empty" />
+          </div>
+          <div class="field-group">
+            <label for="proj-img-file">Or Upload Mod Photo from PC</label>
+            <input type="file" id="proj-img-file" accept="image/*" />
+            <img id="proj-img-preview" class="img-preview" alt="Mod preview" />
+            <button type="button" class="xp-btn" id="btn-clear-proj-img" style="margin-top:4px; display:none;">Remove Photo</button>
+          </div>
+          <div class="field-group">
+            <label for="proj-dl-url">Direct Download URL / Repo Path (optional)</label>
+            <input type="text" id="proj-dl-url" placeholder="downloads/TheLaptopMod.zip or https://..." />
+            <div class="field-hint">Tip: Put big .zip files in a "downloads/" folder in GitHub, or upload small files (&lt;700 KB) below.</div>
+          </div>
+          <div class="field-group">
+            <label for="proj-dl-file">Or Upload Mod File directly (&lt;700 KB .zip / .dll)</label>
+            <input type="file" id="proj-dl-file" accept=".zip,.dll,.rar,.7z" />
+            <div id="proj-dl-status" class="field-hint"></div>
+            <button type="button" class="xp-btn" id="btn-clear-proj-dl" style="margin-top:4px; display:none;">Remove Uploaded File</button>
           </div>
           <div class="btn-row">
             <button type="submit" class="xp-btn primary">Save</button>
