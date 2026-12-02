@@ -287,12 +287,32 @@
       }
 
       var postsSnap = await db.collection("posts").get();
-      if (!postsSnap.empty) {
+      if (postsSnap.empty && state.isAdmin && !localStorage.getItem("fittan99_seeded_posts")) {
+        localStorage.setItem("fittan99_seeded_posts", "1");
+        for (var i = 0; i < DEFAULT_DATA.posts.length; i++) {
+          var dp = DEFAULT_DATA.posts[i];
+          await db.collection("posts").doc(dp.id).set({
+            title: dp.title, type: dp.type, date: dp.date, body: dp.body
+          });
+        }
+        postsSnap = await db.collection("posts").get();
+      }
+      if (!postsSnap.empty || localStorage.getItem("fittan99_seeded_posts")) {
         state.posts = postsSnap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       }
 
       var projSnap = await db.collection("projects").get();
-      if (!projSnap.empty) {
+      if (projSnap.empty && state.isAdmin && !localStorage.getItem("fittan99_seeded_projects")) {
+        localStorage.setItem("fittan99_seeded_projects", "1");
+        for (var j = 0; j < DEFAULT_DATA.projects.length; j++) {
+          var dj = DEFAULT_DATA.projects[j];
+          await db.collection("projects").doc(dj.id).set({
+            name: dj.name, cat: dj.cat, author: dj.author, desc: dj.desc, url: dj.url || "", repo: dj.repo || ""
+          });
+        }
+        projSnap = await db.collection("projects").get();
+      }
+      if (!projSnap.empty || localStorage.getItem("fittan99_seeded_projects")) {
         state.projects = projSnap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       }
     } catch (err) {
@@ -338,8 +358,14 @@
   async function deletePost(id) {
     if (!confirm("Delete this post?")) return;
     if (isFirebaseConfigured) {
-      await db.collection("posts").doc(id).delete();
-      await loadFirebaseContent();
+      try {
+        localStorage.setItem("fittan99_seeded_posts", "1");
+        await db.collection("posts").doc(id).delete();
+        state.posts = state.posts.filter(function (p) { return p.id !== id; });
+        renderAll();
+      } catch (err) {
+        alert("Delete failed: " + (err.message || err));
+      }
     } else {
       state.posts = state.posts.filter(function (p) { return p.id !== id; });
       saveDemoData();
@@ -374,8 +400,14 @@
   async function deleteProject(id) {
     if (!confirm("Delete this mod / fork?")) return;
     if (isFirebaseConfigured) {
-      await db.collection("projects").doc(id).delete();
-      await loadFirebaseContent();
+      try {
+        localStorage.setItem("fittan99_seeded_projects", "1");
+        await db.collection("projects").doc(id).delete();
+        state.projects = state.projects.filter(function (p) { return p.id !== id; });
+        renderAll();
+      } catch (err) {
+        alert("Delete failed: " + (err.message || err));
+      }
     } else {
       state.projects = state.projects.filter(function (p) { return p.id !== id; });
       saveDemoData();
