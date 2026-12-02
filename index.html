@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fittan99 // Modding Hub (Windows XP Edition)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="xp-desktop-wrap">
+    <!-- Left Windows XP Desktop Icons -->
+    <nav class="xp-desktop-icons" aria-label="Desktop Shortcuts">
+      <a class="desk-icon" href="#sec-home">
+        <span class="desk-glyph glyph-green">F99</span>
+        <span>Fittan Hub</span>
+      </a>
+      <a class="desk-icon" href="#sec-projects">
+        <span class="desk-glyph glyph-blue">MOD</span>
+        <span>My Mods</span>
+      </a>
+      <a class="desk-icon" href="#sec-forks">
+        <span class="desk-glyph glyph-amber">FRK</span>
+        <span>Mod Forks</span>
+      </a>
+      <a class="desk-icon" href="#sec-news">
+        <span class="desk-glyph glyph-silver">LOG</span>
+        <span>Devlog</span>
+      </a>
+      <button class="desk-icon" id="desk-auth-btn" type="button">
+        <span class="desk-glyph glyph-blue">USR</span>
+        <span>Account</span>
+      </button>
+    </nav>
+
+    <!-- Main Windows XP Explorer Window -->
+    <div class="xp-window">
+      <!-- XP Luna Title Bar -->
+      <div class="xp-titlebar">
+        <div class="xp-title-left">
+          <span class="xp-plate">DUJ 822</span>
+          <span id="ui-site-title">fittan99 — Modding Hub</span>
+        </div>
+        <div class="xp-caption-btns">
+          <button class="xp-cap" type="button" title="Minimize">_</button>
+          <button class="xp-cap" type="button" title="Maximize">□</button>
+          <button class="xp-cap close" type="button" title="Close">X</button>
+        </div>
+      </div>
+
+      <!-- XP Menu Bar -->
+      <div class="xp-menubar">
+        <div class="xp-menu-items">
+          <span><b>File</b></span>
+          <span><b>View</b></span>
+          <span><b>Mods</b></span>
+          <span><b>Forks</b></span>
+          <span id="ui-welcome-user" style="color:#003c74; font-weight:bold;">* Welcome, visitor</span>
+        </div>
+        <div class="btn-row">
+          <button class="xp-btn admin-only" id="btn-edit-site">Edit Site</button>
+          <button class="xp-btn olive admin-only" id="btn-new-post">+ New Post</button>
+          <button class="xp-btn primary admin-only" id="btn-new-project">+ Add Mod / Fork</button>
+          <button class="xp-btn primary" id="btn-open-auth">Login / Register</button>
+          <button class="xp-btn danger" id="btn-logout" style="display:none;">Log Off</button>
+        </div>
+      </div>
+
+      <!-- XP Address Bar -->
+      <div class="xp-addressbar">
+        <span style="color:#555555; font-weight:bold;">Address</span>
+        <input class="xp-addr-input" type="text" readonly value="http://fittan99.github.io/hub/  [Fittan DUJ-822]" />
+        <span id="ui-online-since" style="color:#003c74; font-weight:bold;">ONLINE SINCE 2026</span>
+      </div>
+
+      <!-- XP Workspace -->
+      <div class="xp-workspace">
+        <!-- Left XP Blue Task Pane -->
+        <aside class="xp-taskpane">
+          <div class="xp-taskcard">
+            <div class="xp-taskcard-hdr olive">Garage &amp; Navigation</div>
+            <div class="xp-taskcard-body">
+              <a class="xp-nav-link" href="#sec-home">&#9658; Home / Overview</a>
+              <a class="xp-nav-link" href="#sec-news">&#9658; News &amp; Changelogs</a>
+              <a class="xp-nav-link" href="#sec-projects">&#9658; My Mods</a>
+              <a class="xp-nav-link" href="#sec-forks">&#9658; Mod Forks</a>
+              <a class="xp-nav-link" href="#sec-links">&#9658; Links &amp; Contact</a>
+            </div>
+          </div>
+
+          <div class="xp-taskcard">
+            <div class="xp-taskcard-hdr">Hub Details</div>
+            <div class="xp-taskcard-body">
+              <div><b>Owner:</b> fittan99</div>
+              <div><b>Car:</b> Fittan [DUJ 822]</div>
+              <div><b>My Mods:</b> <span id="stat-mods">0</span></div>
+              <div><b>Forks:</b> <span id="stat-forks">0</span></div>
+              <div><b>Posts:</b> <span id="stat-posts">0</span></div>
+              <div><b>Mode:</b> <span id="ui-backend-mode">DEMO</span></div>
+            </div>
+          </div>
+
+          <div class="xp-taskcard">
+            <div class="xp-taskcard-hdr">External Links</div>
+            <div class="xp-taskcard-body">
+              <div class="btn-row">
+                <a class="xp-btn" id="btn-github-top" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+                <a class="xp-btn" id="btn-nexus-top" href="https://www.nexusmods.com/" target="_blank" rel="noopener">Nexus Mods</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main White Explorer Area -->
+        <main class="xp-content">
+          <!-- HERO -->
+          <section class="xp-hero" id="sec-home">
+            <div class="xp-hero-top">
+              <div class="xp-hero-title" id="ui-home-badge">fittan99 Modding Hub</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="fittan-badge">FITTAN DUJ 822</span>
+                <button class="xp-btn admin-only" id="btn-edit-home">Edit</button>
+              </div>
+            </div>
+            <div id="ui-tagline" style="font-weight:bold; color:#2b4719; margin-bottom:6px;">
+              MWC &amp; MSC Mods, Custom 3D Assets, Forks &amp; Experiments.
+            </div>
+            <div id="ui-about" style="color:#222222; white-space:pre-wrap; margin-bottom:10px;">
+Welcome to fittan99's modding hub. Here you can find my original mods for My Winter Car / My Summer Car, updated forks of community mods, changelogs, and direct download links.
+            </div>
+            <div class="btn-row">
+              <a class="xp-btn olive" href="#sec-projects">Browse My Mods</a>
+              <a class="xp-btn" href="#sec-forks">View Forks</a>
+              <a class="xp-btn" href="#sec-news">Read Devlog</a>
+            </div>
+          </section>
+
+          <!-- LATEST NEWS / POSTS -->
+          <section class="xp-sec" id="sec-news">
+            <div class="xp-sec-hdr">
+              <h2>LATEST NEWS &amp; DEVLOG</h2>
+              <button class="xp-btn olive admin-only" id="btn-new-post-inline">+ New Post</button>
+            </div>
+            <div id="posts-container"></div>
+          </section>
+
+          <!-- MY MODS -->
+          <section class="xp-sec" id="sec-projects">
+            <div class="xp-sec-hdr">
+              <h2>MY MODS</h2>
+              <button class="xp-btn primary admin-only" id="btn-new-mod-inline">+ Add Mod</button>
+            </div>
+            <div class="xp-toolbar">
+              <div class="btn-row" id="mod-filters">
+                <button class="xp-btn active-tab" data-filter="ALL">ALL</button>
+                <button class="xp-btn" data-filter="MWC">MWC</button>
+                <button class="xp-btn" data-filter="MSC">MSC</button>
+                <button class="xp-btn" data-filter="TOOLS">TOOLS</button>
+              </div>
+              <input class="xp-search" id="mod-search" type="text" placeholder="Search mods or forks..." />
+            </div>
+            <div class="projects-grid" id="mods-grid"></div>
+          </section>
+
+          <!-- FORKS -->
+          <section class="xp-sec" id="sec-forks">
+            <div class="xp-sec-hdr">
+              <h2>MOD FORKS &amp; MAINTAINED PORTS</h2>
+              <button class="xp-btn admin-only" id="btn-new-fork-inline">+ Add Fork</button>
+            </div>
+            <div class="projects-grid" id="forks-grid"></div>
+          </section>
+
+          <!-- LINKS & CONTACT -->
+          <section class="xp-sec" id="sec-links">
+            <div class="xp-sec-hdr">
+              <h2>LINKS &amp; CONTACT</h2>
+              <button class="xp-btn admin-only" id="btn-edit-links">Edit</button>
+            </div>
+            <div class="xp-post" style="border-left-color:#557236;">
+              <div><b>GitHub:</b> <a id="link-github" href="https://github.com/" target="_blank" rel="noopener">https://github.com/</a></div>
+              <div><b>Nexus Mods:</b> <a id="link-nexus" href="https://www.nexusmods.com/" target="_blank" rel="noopener">https://www.nexusmods.com/</a></div>
+              <div><b>Discord / Contact:</b> <span id="link-discord" style="font-weight:bold; color:#003c74;">fittan99</span></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Windows XP Start Menu -->
+  <div class="xp-start-menu" id="xp-start-menu">
+    <div class="xp-sm-header" id="sm-user-header">fittan99</div>
+    <div class="xp-sm-cols">
+      <div class="xp-sm-left">
+        <a class="xp-sm-item" href="#sec-home">Home</a>
+        <a class="xp-sm-item" href="#sec-news">News &amp; Devlog</a>
+        <a class="xp-sm-item" href="#sec-projects">My Mods</a>
+        <a class="xp-sm-item" href="#sec-forks">Mod Forks</a>
+        <button class="xp-sm-item admin-only" id="sm-new-post" type="button">+ New Post</button>
+        <button class="xp-sm-item admin-only" id="sm-new-proj" type="button">+ Add Mod / Fork</button>
+        <button class="xp-sm-item admin-only" id="sm-edit-site" type="button">Site Settings</button>
+      </div>
+      <div class="xp-sm-right">
+        <a class="xp-sm-item" id="sm-github" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a class="xp-sm-item" id="sm-nexus" href="https://www.nexusmods.com/" target="_blank" rel="noopener">Nexus Mods</a>
+        <button class="xp-sm-item" id="sm-auth-btn" type="button">Login / Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Windows XP Taskbar -->
+  <div class="xp-taskbar">
+    <div class="xp-taskbar-left">
+      <button class="xp-start-btn" id="btn-start" type="button">start</button>
+      <div class="xp-task-tab">fittan99 — Modding Hub</div>
+    </div>
+    <div class="xp-tray">
+      <span id="ui-tray-status">OK</span>
+      <span id="ui-clock">00:00</span>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="modal-auth">
+    <div class="modal-win">
+      <div class="xp-titlebar">
+        <span>Account — Login or Register</span>
+        <button class="xp-cap close" type="button" data-close="modal-auth">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="xp-btn active-tab" id="tab-login" type="button">Login</button>
+          <button class="xp-btn" id="tab-register" type="button">Register</button>
+        </div>
+        <form id="form-auth">
+          <div class="field-group" id="group-username" style="display:none;">
+            <label for="auth-username">Username (e.g. fittan99)</label>
+            <input type="text" id="auth-username" placeholder="fittan99" />
+          </div>
+          <div class="field-group">
+            <label for="auth-email">Email</label>
+            <input type="email" id="auth-email" required placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="auth-password">Password (min 6 chars)</label>
+            <input type="password" id="auth-password" required minlength="6" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="xp-btn primary" id="btn-auth-submit">Login</button>
+            <button type="button" class="xp-btn" data-close="modal-auth">Cancel</button>
+          </div>
+          <div class="form-msg" id="auth-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST EDITOR MODAL -->
+  <div class="modal-backdrop" id="modal-post">
+    <div class="modal-win">
+      <div class="xp-titlebar">
+        <span id="post-modal-title">New Post</span>
+        <button class="xp-cap close" type="button" data-close="modal-post">X</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-post">
+          <input type="hidden" id="post-id" />
+          <div class="field-group">
+            <label for="post-title-in">Title</label>
+            <input type="text" id="post-title-in" required placeholder="TheLaptopMod v1.0.0 Released!" />
+          </div>
+          <div class="field-group">
+            <label for="post-type-in">Type</label>
+            <select id="post-type-in">
+              <option value="RELEASE">RELEASE</option>
+              <option value="UPDATES">UPDATES</option>
+              <option value="CHANGELOG">CHANGELOG</option>
+              <option value="FORK">FORK</option>
+              <option value="WEBSITE">WEBSITE</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="post-date-in">Date (YYYY-MM-DD)</label>
+            <input type="text" id="post-date-in" required />
+          </div>
+          <div class="field-group">
+            <label for="post-body-in">Content</label>
+            <textarea id="post-body-in" rows="6" required placeholder="- Added new feature..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="xp-btn primary">Save Post</button>
+            <button type="button" class="xp-btn" data-close="modal-post">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT / FORK EDITOR MODAL -->
+  <div class="modal-backdrop" id="modal-project">
+    <div class="modal-win">
+      <div class="xp-titlebar">
+        <span id="proj-modal-title">Add Mod / Fork</span>
+        <button class="xp-cap close" type="button" data-close="modal-project">X</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-project">
+          <input type="hidden" id="proj-id" />
+          <div class="field-group">
+            <label for="proj-name-in">Mod / Fork Name</label>
+            <input type="text" id="proj-name-in" required placeholder="TheLaptopMod" />
+          </div>
+          <div class="field-group">
+            <label for="proj-cat-in">Category</label>
+            <select id="proj-cat-in">
+              <option value="MWC">MWC (My Winter Car)</option>
+              <option value="MSC">MSC (My Summer Car)</option>
+              <option value="TOOLS">TOOLS</option>
+              <option value="FORK">FORK (Other Mod Fork)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="proj-author-in">Author / Forked From</label>
+            <input type="text" id="proj-author-in" required placeholder="BY fittan99 (or Fork of AuthorName)" />
+          </div>
+          <div class="field-group">
+            <label for="proj-desc-in">Description</label>
+            <textarea id="proj-desc-in" rows="3" required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="proj-url-in">Download / Nexus URL (optional)</label>
+            <input type="url" id="proj-url-in" placeholder="https://www.nexusmods.com/..." />
+          </div>
+          <div class="field-group">
+            <label for="proj-repo-in">GitHub / Source URL (optional)</label>
+            <input type="url" id="proj-repo-in" placeholder="https://github.com/..." />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="xp-btn primary">Save</button>
+            <button type="button" class="xp-btn" data-close="modal-project">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE SETTINGS MODAL -->
+  <div class="modal-backdrop" id="modal-site">
+    <div class="modal-win">
+      <div class="xp-titlebar">
+        <span>Edit Site Config</span>
+        <button class="xp-cap close" type="button" data-close="modal-site">X</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-site">
+          <div class="field-group">
+            <label for="site-title-in">Window Title</label>
+            <input type="text" id="site-title-in" required />
+          </div>
+          <div class="field-group">
+            <label for="site-badge-in">Hero Title</label>
+            <input type="text" id="site-badge-in" required />
+          </div>
+          <div class="field-group">
+            <label for="site-since-in">Online Since Text</label>
+            <input type="text" id="site-since-in" required />
+          </div>
+          <div class="field-group">
+            <label for="site-tagline-in">Tagline</label>
+            <input type="text" id="site-tagline-in" required />
+          </div>
+          <div class="field-group">
+            <label for="site-about-in">About Text</label>
+            <textarea id="site-about-in" rows="4" required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="site-github-in">GitHub URL</label>
+            <input type="url" id="site-github-in" />
+          </div>
+          <div class="field-group">
+            <label for="site-nexus-in">Nexus Mods URL</label>
+            <input type="url" id="site-nexus-in" />
+          </div>
+          <div class="field-group">
+            <label for="site-discord-in">Discord / Contact</label>
+            <input type="text" id="site-discord-in" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="xp-btn primary">Save Site</button>
+            <button type="button" class="xp-btn" data-close="modal-site">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

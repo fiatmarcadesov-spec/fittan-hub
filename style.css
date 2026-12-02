@@ -1,0 +1,736 @@
+/* fittan99 Modding Hub — Windows XP Luna + Fittan (DUJ 822) Edition */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px 14px 56px 14px;
+  background-color: #2f4f2f;
+  background-image: linear-gradient(rgba(12, 20, 14, 0.28), rgba(12, 20, 14, 0.38)), url("bg_fittan.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 12px;
+  color: #111111;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+a {
+  color: #0b4fb5;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #d35400;
+}
+
+/* Desktop quick icons on wide screens */
+.xp-desktop-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.xp-desktop-icons {
+  width: 84px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.desk-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  text-shadow: 1px 1px 2px #000000, 0 0 4px #000000;
+  cursor: pointer;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-family: inherit;
+}
+
+.desk-icon:hover {
+  background: rgba(49, 106, 197, 0.48);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.desk-glyph {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.glyph-blue { background: linear-gradient(180deg, #5da7ff 0%, #1a5dc9 100%); color: #fff; }
+.glyph-green { background: linear-gradient(180deg, #6dc043 0%, #3b7a1f 100%); color: #fff; }
+.glyph-amber { background: linear-gradient(180deg, #ffd15c 0%, #c87a10 100%); color: #1b1100; }
+.glyph-silver { background: linear-gradient(180deg, #ffffff 0%, #b7c2d4 100%); color: #003377; }
+
+/* Main Windows XP Luna Window */
+.xp-window {
+  flex: 1;
+  min-width: 0;
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 #7cb3ff;
+  overflow: hidden;
+}
+
+.xp-titlebar {
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #003dd9 100%);
+  color: #ffffff;
+  padding: 5px 8px 5px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7);
+  user-select: none;
+}
+
+.xp-title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-plate {
+  background: #ffffff;
+  color: #111111;
+  border: 2px solid #1b1b1b;
+  border-radius: 2px;
+  padding: 0 5px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: none;
+  letter-spacing: 0.6px;
+}
+
+.xp-caption-btns {
+  display: flex;
+  gap: 3px;
+}
+
+.xp-cap {
+  width: 21px;
+  height: 21px;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(180deg, #5ea5ff 0%, #165cd8 100%);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.xp-cap.close {
+  background: linear-gradient(180deg, #f38871 0%, #d43216 100%);
+}
+
+/* XP Menu & Address Bar */
+.xp-menubar {
+  background: #ece9d8;
+  border-bottom: 1px solid #aca899;
+  padding: 3px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.xp-menu-items {
+  display: flex;
+  gap: 12px;
+  color: #000000;
+}
+
+.xp-addressbar {
+  background: #f1efe2;
+  border-bottom: 1px solid #aca899;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.xp-addr-input {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  padding: 2px 6px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  color: #111111;
+}
+
+/* XP Workspace (Left Blue Task Pane + Main White/Cream Content) */
+.xp-workspace {
+  display: flex;
+  align-items: stretch;
+  min-height: 540px;
+}
+
+.xp-taskpane {
+  width: 228px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  padding: 10px;
+  border-right: 1px solid #4d67b8;
+}
+
+.xp-taskcard {
+  background: #d6dff7;
+  border: 1px solid #ffffff;
+  border-radius: 4px 4px 2px 2px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.xp-taskcard-hdr {
+  background: linear-gradient(90deg, #ffffff 0%, #c6d3f7 100%);
+  color: #215dc6;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-bottom: 1px solid #a7b9ea;
+}
+
+.xp-taskcard-hdr.olive {
+  background: linear-gradient(90deg, #526f35 0%, #73944c 100%);
+  color: #ffffff;
+}
+
+.xp-taskcard-body {
+  padding: 7px 8px;
+  font-size: 11px;
+  color: #1c3d7a;
+}
+
+.xp-nav-link {
+  display: block;
+  padding: 3px 4px;
+  color: #14408f;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 2px;
+  margin-bottom: 2px;
+}
+
+.xp-nav-link:hover {
+  background: #ffffff;
+  color: #0b57d0;
+  text-decoration: none;
+}
+
+/* Main Explorer Content */
+.xp-content {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  padding: 12px 14px;
+}
+
+/* XP Buttons */
+.xp-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d0c0 100%);
+  color: #000000;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  padding: 3px 10px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.xp-btn:hover {
+  background: linear-gradient(180deg, #fff6d9 0%, #ffe394 100%);
+  border-color: #c87a10;
+  color: #000000;
+  text-decoration: none;
+}
+
+.xp-btn.primary {
+  background: linear-gradient(180deg, #4b94ff 0%, #1c62d8 100%);
+  color: #ffffff;
+  border-color: #003c74;
+  box-shadow: inset 0 1px 0 #8cc0ff;
+}
+
+.xp-btn.primary:hover {
+  background: linear-gradient(180deg, #63a4ff 0%, #246ce6 100%);
+  color: #ffffff;
+}
+
+.xp-btn.olive {
+  background: linear-gradient(180deg, #749a47 0%, #4e6b2c 100%);
+  color: #ffffff;
+  border-color: #2f4219;
+  box-shadow: inset 0 1px 0 #a3c974;
+}
+
+.xp-btn.danger {
+  color: #a61c1c;
+  border-color: #9b3535;
+}
+
+.xp-btn.active-tab {
+  background: linear-gradient(180deg, #ffe58f 0%, #f5b935 100%);
+  border-color: #8f6000;
+  color: #000000;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Hero Banner (Fittan + XP style) */
+.xp-hero {
+  background: linear-gradient(135deg, #eef4ff 0%, #f7f9f2 60%, #e8efe0 100%);
+  border: 1px solid #9db7e0;
+  border-left: 5px solid #557236;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.xp-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.xp-hero-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #003c74;
+}
+
+.fittan-badge {
+  background: #557236;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid #2e401b;
+}
+
+/* Section headers */
+.xp-sec {
+  margin-bottom: 16px;
+}
+
+.xp-sec-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #215dc6;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.xp-sec-hdr h2 {
+  margin: 0;
+  font-size: 13px;
+  color: #003c74;
+  letter-spacing: 0.4px;
+}
+
+.xp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.xp-search {
+  border: 1px solid #7f9db9;
+  padding: 3px 7px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  width: 200px;
+}
+
+/* News cards */
+.xp-post {
+  background: #f9f9f7;
+  border: 1px solid #c9c7ba;
+  border-left: 4px solid #215dc6;
+  border-radius: 3px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.xp-post-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.xp-post-title {
+  font-weight: bold;
+  font-size: 13px;
+  color: #003399;
+}
+
+.xp-post-meta {
+  font-size: 11px;
+  color: #555555;
+  margin: 2px 0 5px 0;
+}
+
+.xp-type-pill {
+  display: inline-block;
+  background: #e1ecff;
+  color: #0b4fb5;
+  border: 1px solid #9ab8eb;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+.xp-post-body {
+  white-space: pre-wrap;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  color: #1a1a1a;
+  background: #ffffff;
+  border: 1px solid #e2e0d6;
+  padding: 6px 8px;
+  border-radius: 2px;
+}
+
+/* Mod & Fork Cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.xp-card {
+  background: #f7f7f4;
+  border: 1px solid #b5b2a3;
+  border-radius: 4px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.xp-card:hover {
+  border-color: #316ac5;
+  background: #f0f6ff;
+}
+
+.xp-card.fork-card {
+  border-left: 4px solid #d98200;
+}
+
+.xp-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.xp-card-name {
+  font-weight: bold;
+  font-size: 13px;
+  color: #003399;
+}
+
+.cat-pill {
+  background: #557236;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.cat-pill.fork {
+  background: #d98200;
+}
+
+.cat-pill.msc {
+  background: #1c62d8;
+}
+
+.xp-card-author {
+  font-size: 11px;
+  color: #5a5a5a;
+  margin-bottom: 5px;
+}
+
+.xp-card-desc {
+  font-size: 11px;
+  color: #222222;
+  margin-bottom: 8px;
+}
+
+/* Bottom Windows XP Taskbar */
+.xp-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  background: linear-gradient(180deg, #3c8df7 0%, #245edb 12%, #2057d1 88%, #1540a8 100%);
+  border-top: 1px solid #66a6ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 900;
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.xp-taskbar-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.xp-start-btn {
+  height: 100%;
+  padding: 0 14px 0 10px;
+  border: none;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(180deg, #5dbb46 0%, #3d9a27 25%, #379221 85%, #266b15 100%);
+  color: #ffffff;
+  font-family: Tahoma, sans-serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #9ce08b, 1px 0 3px rgba(0, 0, 0, 0.4);
+}
+
+.xp-start-btn:hover {
+  filter: brightness(1.08);
+}
+
+.xp-task-tab {
+  background: #1a4bb8;
+  border: 1px solid #0e2e7a;
+  color: #ffffff;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.xp-tray {
+  height: 100%;
+  background: linear-gradient(180deg, #1b95e0 0%, #0e73c2 100%);
+  border-left: 1px solid #0a4c8a;
+  color: #ffffff;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+/* XP Start Menu Popup */
+.xp-start-menu {
+  position: fixed;
+  left: 0;
+  bottom: 32px;
+  width: 280px;
+  background: #ffffff;
+  border: 2px solid #003c74;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 4px -4px 14px rgba(0, 0, 0, 0.45);
+  z-index: 950;
+  display: none;
+  overflow: hidden;
+}
+
+.xp-start-menu.open {
+  display: block;
+}
+
+.xp-sm-header {
+  background: linear-gradient(180deg, #1e6de8 0%, #0d4ec0 100%);
+  color: #ffffff;
+  padding: 8px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  border-bottom: 2px solid #e58b28;
+}
+
+.xp-sm-cols {
+  display: flex;
+}
+
+.xp-sm-left {
+  flex: 1;
+  background: #ffffff;
+  padding: 6px;
+}
+
+.xp-sm-right {
+  width: 120px;
+  background: #d3e5fa;
+  border-left: 1px solid #95bdee;
+  padding: 6px;
+}
+
+.xp-sm-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 5px 6px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  color: #111111;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.xp-sm-item:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 12px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-win {
+  width: 100%;
+  max-width: 500px;
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.modal-body {
+  padding: 12px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.field-group {
+  margin-bottom: 8px;
+}
+
+.field-group label {
+  display: block;
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 2px;
+  color: #003c74;
+}
+
+.field-group input,
+.field-group textarea,
+.field-group select {
+  width: 100%;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  padding: 4px 6px;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #7f9db9;
+}
+
+.form-msg {
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 4px;
+  color: #b00020;
+}
+
+.admin-only {
+  display: none;
+}
+
+body.is-admin .admin-only {
+  display: inline-block;
+}
+
+@media (max-width: 860px) {
+  .xp-desktop-icons {
+    display: none;
+  }
+  .xp-workspace {
+    flex-direction: column;
+  }
+  .xp-taskpane {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #4d67b8;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
